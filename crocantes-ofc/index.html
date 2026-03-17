@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crocantes OFC - Cardápio Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vermelho: #E63946;
+            --vermelho-escuro: #C1121F;
+            --amarelo: #FFD60A;
+            --amarelo-claro: #FFE066;
+            --branco: #FFFFFF;
+            --preto: #1A1A1A;
+            --cinza: #F8F9FA;
+            --whatsapp: #25D366;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--branco);
+            color: var(--preto);
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--vermelho);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-galo {
+            width: 120px;
+            height: 120px;
+            background: var(--branco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            animation: pulse-galo 1.5s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        @keyframes pulse-galo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .loading-text {
+            color: var(--branco);
+            margin-top: 20px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.03) 20px,
+                rgba(255,255,255,0.03) 40px
+            );
+            animation: move-stripes 20s linear infinite;
+        }
+
+        @keyframes move-stripes {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .logo-container {
+            text-align: center;
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .logo-galo {
+            width: 180px;
+            height: 180px;
+            background: var(--branco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 8px solid var(--amarelo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-galo::before {
+            content: '🐔';
+            font-size: 100px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .logo-galo::after {
+            content: 'OFC';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--vermelho);
+            color: var(--branco);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            transform: rotate(-15deg);
+        }
+
+        .brand-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--branco);
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+            letter-spacing: 5px;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 1.3rem;
+            color: var(--amarelo);
+            font-weight: 600;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge {
+            background: var(--amarelo);
+            color: var(--preto);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: pulse-badge 2s infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ÍCONE DE ROLAGEM - FRANGO APONTANDO PARA BAIXO */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce-frango 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce-frango {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(15px); }
+        }
+
+        .frango-scroll {
+            font-size: 40px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            transform: rotate(0deg);
+            animation: apontar-baixo 2s ease-in-out infinite;
+        }
+
+        @keyframes apontar-baixo {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(10px) rotate(0deg); }
+        }
+
+        .seta-baixo {
+            font-size: 24px;
+            color: var(--amarelo);
+            animation: piscar 1.5s infinite;
+        }
+
+        @keyframes piscar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .scroll-text {
+            color: var(--branco);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Carrinho Flutuante */
+        .cart-float {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--amarelo);
+            color: var(--preto);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 3px solid var(--branco);
+        }
+
+        .cart-float:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .cart-count {
+            background: var(--vermelho);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* Modal do Carrinho */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .cart-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--vermelho);
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--cinza);
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--vermelho);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            background: var(--vermelho);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: right;
+            padding: 20px;
+            background: var(--amarelo);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cart-whatsapp {
+            width: 100%;
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .cart-whatsapp:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        /* Menu Navigation */
+        .menu-nav {
+            position: sticky;
+            top: 0;
+            background: var(--branco);
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .menu-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            min-width: max-content;
+        }
+
+        .nav-item {
+            background: var(--cinza);
+            border: 2px solid transparent;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+            color: var(--preto);
+            text-decoration: none;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--vermelho);
+            color: var(--branco);
+            border-color: var(--vermelho);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .menu-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--vermelho);
+            position: relative;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--amarelo);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Product Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--branco);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.2);
+            border-color: var(--amarelo);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, var(--cinza) 0%, #e9ecef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--vermelho);
+            color: var(--branco);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+            z-index: 3;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .product-badge.amarelo {
+            background: var(--amarelo);
+            color: var(--preto);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.6rem;
+            color: var(--preto);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .product-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 2px dashed #eee;
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-old {
+            font-size: 0.9rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .price-current {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--vermelho);
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+            color: var(--branco);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .add-to-cart-btn.added {
+            background: var(--whatsapp);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Category Sections */
+        .section-combos { background: linear-gradient(to bottom, var(--branco) 0%, var(--cinza) 100%); }
+        .section-frangos { background: var(--branco); }
+        .section-lanches { background: linear-gradient(to bottom, var(--cinza) 0%, var(--branco) 100%); }
+        .section-porcoes { background: var(--branco); }
+        .section-sobremesas { background: linear-gradient(to bottom, var(--branco) 0%, var(--cinza) 100%); }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--preto) 0%, #2d2d2d 100%);
+            color: var(--branco);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--amarelo);
+            margin-bottom: 20px;
+        }
+
+        .footer-info {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 2;
+            color: #aaa;
+        }
+
+        .footer-info strong {
+            color: var(--branco);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--vermelho);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            background: var(--amarelo);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .avaliacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+        }
+
+        .estrelas {
+            color: var(--amarelo);
+            font-size: 1.2rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                justify-content: flex-start;
+                padding: 15px;
+            }
+            
+            .logo-galo {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .logo-galo::before {
+                font-size: 80px;
+            }
+
+            .cart-float {
+                top: 10px;
+                right: 10px;
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+
+            .frango-scroll {
+                font-size: 32px;
+            }
+        }
+
+        /* Animações de entrada */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loader-galo">🐔</div>
+        <div class="loading-text">CROCANTES OFC</div>
+    </div>
+
+    <!-- Carrinho Flutuante -->
+    <div class="cart-float" onclick="toggleCart()">
+        🛒 <span id="cartText">Carrinho</span>
+        <span class="cart-count" id="cartCount" style="display: none;">0</span>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2 class="cart-title">🛒 Seu Pedido</h2>
+                <button class="cart-close" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="cart-empty">Carrinho vazio. Adicione itens do cardápio!</div>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                Total: R$ <span id="totalValue">0,00</span>
+            </div>
+            <button class="cart-whatsapp" id="cartWhatsApp" onclick="sendCartToWhatsApp()" style="display: none;">
+                💬 Enviar pedido pelo WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="logo-container">
+            <div class="logo-galo"></div>
+            <h1 class="brand-name">CROCANTES</h1>
+            <p class="brand-subtitle">Frangos • Lanches • Porções</p>
+            <div class="hero-badge">⭐ 4.8 no iFood</div>
+        </div>
+        
+        <!-- ÍCONE DE ROLAGEM - FRANGO APONTANDO PARA BAIXO -->
+        <div class="scroll-indicator" onclick="document.getElementById('combos').scrollIntoView({behavior: 'smooth'})">
+            <div class="frango-scroll">🐔</div>
+            <div class="seta-baixo">⬇️</div>
+            <div class="scroll-text">Ver cardápio</div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="menu-nav">
+        <div class="nav-container">
+            <a href="#combos" class="nav-item active">🎁 Combos</a>
+            <a href="#frangos" class="nav-item">🍗 Frangos</a>
+            <a href="#lanches" class="nav-item">🍔 Lanches</a>
+            <a href="#porcoes" class="nav-item">🍟 Porções</a>
+            <a href="#sobremesas" class="nav-item">🍩 Sobremesas</a>
+        </div>
+    </nav>
+
+    <!-- COMBOS -->
+    <section class="menu-section section-combos" id="combos">
+        <div class="section-header fade-in">
+            <div class="section-icon">🎁</div>
+            <h2 class="section-title">Combos Especiais</h2>
+            <p class="section-subtitle">A melhor escolha para compartilhar</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/combo-caixa-crocante.jpg" alt="Combo na Caixa Crocante">
+                    <span class="product-badge">Mais Vendido</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Combo na Caixa Crocante</h3>
+                    <p class="product-description">Nuggets + Fritas + Anéis de Cebola. A combinação perfeita de crocância! Ganhe 1 Guaravita de brinde.</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 44,99</span>
+                            <span class="price-current">R$ 31,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Combo na Caixa Crocante', 31.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/frango-turbinado.jpg" alt="Frango Turbinado + Batata">
+                    <span class="product-badge amarelo">Serve 2</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Frango Turbinado + Batata</h3>
+                    <p class="product-description">Caixa com frango empanado em pedacinhos com batata super crocante e cheddar por cima!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 34,99</span>
+                            <span class="price-current">R$ 28,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Frango Turbinado + Batata', 28.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/xburguer-caixa.jpg" alt="Crocante X-Burguer na Caixa">
+                    <span class="product-badge">Completo</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Crocante X-Burguer na Caixa</h3>
+                    <p class="product-description">Pão macio com gergelim, hambúrguer suculento, queijo derretido, molho especial + batatas crocantes!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 36,99</span>
+                            <span class="price-current">R$ 27,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Crocante X-Burguer na Caixa', 27.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRANGOS -->
+    <section class="menu-section section-frangos" id="frangos">
+        <div class="section-header fade-in">
+            <div class="section-icon">🍗</div>
+            <h2 class="section-title">Frangos Crocantes</h2>
+            <p class="section-subtitle">Estilo americano, super crocantes</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/sassami-pp.jpg" alt="Sassami Empanado Super Crocante PP">
+                    <span class="product-badge">Serve 3</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Sassami Empanado Super Crocante PP</h3>
+                    <p class="product-description">Filé de frango empanado no estilo americano + fritas. Crocante por fora, macio por dentro!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 59,99</span>
+                            <span class="price-current">R$ 45,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Sassami Empanado Super Crocante PP', 45.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/sassami-m.jpg" alt="Sassami Empanado Crocante M">
+                    <span class="product-badge amarelo">Serve 5</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Sassami Empanado Crocante M</h3>
+                    <p class="product-description">Filé de frango empanado + Anéis de Cebola OU Fritas. Perfeito para família ou amigos!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 99,99</span>
+                            <span class="price-current">R$ 91,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Sassami Empanado Crocante M', 91.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/sassami-pp.jpg" alt="Sassami Empanado PP + Molho">
+                    <span class="product-badge">Serve 2</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Sassami Empanado PP + Molho</h3>
+                    <p class="product-description">Filezinhos estilo KFC super crocantes + molho especial à sua escolha!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 49,99</span>
+                            <span class="price-current">R$ 29,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Sassami Empanado PP + Molho', 29.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LANCHES -->
+    <section class="menu-section section-lanches" id="lanches">
+        <div class="section-header fade-in">
+            <div class="section-icon">🍔</div>
+            <h2 class="section-title">Hambúrguer Gourmet</h2>
+            <p class="section-subtitle">Artesanais e suculentos</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/xburguer.jpg" alt="Crocante X-Burguer">
+                    <span class="product-badge">Clássico</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Crocante X-Burguer</h3>
+                    <p class="product-description">Simples e delicioso! Pão macio, hambúrguer suculento, queijo mussarela derretido e maionese.</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 23,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Crocante X-Burguer', 23.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/xsalada.jpg" alt="Crocante X-Salada">
+                    <span class="product-badge amarelo">Completo</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Crocante X-Salada</h3>
+                    <p class="product-description">A combinação perfeita! Pão macio, hambúrguer suculento, queijo derretido, alface e tomate.</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 24,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Crocante X-Salada', 24.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/bacon.jpg" alt="Crocante Bacon">
+                    <span class="product-badge">Premium</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Crocante Bacon</h3>
+                    <p class="product-description">Hambúrguer artesanal de 120g, cheddar cremoso e bacon crocante. O sabor que manda bem!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 26,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Crocante Bacon', 26.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/xtudo.jpg" alt="Crocante X-Tudo">
+                    <span class="product-badge amarelo">X-Tudo</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Crocante X-Tudo</h3>
+                    <p class="product-description">Uma explosão de sabores! Pão macio, hambúrguer suculento, queijo e presunto derretendo, bacon crocante, ovo no ponto, maionese cremosa, ketchup, alface e tomate fresquinhos.</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 34,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Crocante X-Tudo', 34.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORÇÕES -->
+    <section class="menu-section section-porcoes" id="porcoes">
+        <div class="section-header fade-in">
+            <div class="section-icon">🍟</div>
+            <h2 class="section-title">Porções Irresistíveis</h2>
+            <p class="section-subtitle">Para compartilhar ou saborear sozinho</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/fritas.jpg" alt="Porção de Fritas Irresistível">
+                    <span class="product-badge">Serve 2</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Porção de Fritas Irresistível</h3>
+                    <p class="product-description">Batata frita sequinha e crocante na medida certa. Acompanhamento perfeito!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 21,99</span>
+                            <span class="price-current">R$ 14,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Porção de Fritas Irresistível', 14.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/fritas-cheddar-bacon.jpg" alt="Fritas Turbinada Cheddar & Bacon">
+                    <span class="product-badge amarelo">Premium</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Fritas Turbinada Cheddar & Bacon</h3>
+                    <p class="product-description">Batata frita coberta com cremoso cheddar derretido e bacon crocante. Pura indulgência!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-old">R$ 49,99</span>
+                            <span class="price-current">R$ 24,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Fritas Turbinada Cheddar & Bacon', 24.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/aneis-cebola.jpg" alt="Anéis de Cebola Crocantes">
+                    <span class="product-badge">10 unid</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Anéis de Cebola Crocantes</h3>
+                    <p class="product-description">Anéis de cebolas crocantes e deliciosos! Perfeitos para mergulhar no molho.</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 14,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Anéis de Cebola Crocantes', 14.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/nuggets.jpg" alt="Nuggets (Adicional)">
+                    <span class="product-badge">Adicional</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Nuggets (Adicional)</h3>
+                    <p class="product-description">Adicione nuggets crocantes ao seu combo!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 7,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Nuggets (Adicional)', 7.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/fritas.jpg" alt="Fritas 300g (Adicional)">
+                    <span class="product-badge">Adicional</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Fritas 300g (Adicional)</h3>
+                    <p class="product-description">Porção adicional de batata frita. Pura crocância!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 14,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Fritas 300g (Adicional)', 14.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBREMESAS -->
+    <section class="menu-section section-sobremesas" id="sobremesas">
+        <div class="section-header fade-in">
+            <div class="section-icon">🍩</div>
+            <h2 class="section-title">Sobremesas</h2>
+            <p class="section-subtitle">Para adoçar a vida!</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/churros.jpg" alt="Mini Churros Irresistíveis">
+                    <span class="product-badge">10 unid</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Mini Churros Irresistíveis</h3>
+                    <p class="product-description">Crocante por fora, fofinho por dentro. A melhor sobremesa para combinar com sua refeição!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 15,00</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Mini Churros Irresistíveis', 15.00)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEBIDAS -->
+    <section class="menu-section" id="adicionais" style="background: var(--cinza);">
+        <div class="section-header fade-in">
+            <div class="section-icon">🥤</div>
+            <h2 class="section-title">Bebidas & Molhos</h2>
+            <p class="section-subtitle">Complete seu pedido</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/coca-cola.jpg" alt="Coca-Cola Lata 350ml">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Coca-Cola Lata 350ml</h3>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 6,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Coca-Cola Lata 350ml', 6.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/guaravita.jpg" alt="Guaravita">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Guaravita</h3>
+                    <p class="product-description">O tradicional suco de guaraná geladinho no copo!</p>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 2,99</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Guaravita', 2.99)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/barbecue.jpg" alt="Molho Barbecue">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Molho Barbecue</h3>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 3,00</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Molho Barbecue', 3.00)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card fade-in">
+                <div class="product-image">
+                    <img src="images/ketchup-goiaba.jpg" alt="Ketchup de Goiaba">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-name">Ketchup de Goiaba</h3>
+                    <div class="product-footer">
+                        <div class="price-container">
+                            <span class="price-current">R$ 3,00</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Ketchup de Goiaba', 3.00)">
+                            ➕ Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">🐔 CROCANTES OFC</div>
+        <div class="footer-info">
+            <p>📍 <strong>Parque Rosário</strong> - Campos dos Goytacazes, RJ</p>
+            <p>🕐 <strong>Funcionamento:</strong> Todos os dias das 18h às 23h</p>
+            <p>🛵 <strong>Delivery:</strong> 35-45 min • Taxa R$ 6,99</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-btn">📷</a>
+                <a href="https://wa.me/5522998432257" class="social-btn" style="background: var(--whatsapp);" target="_blank">💬</a>
+                <a href="#" class="social-btn">🛵</a>
+            </div>
+            
+            <div class="avaliacao">
+                <span class="estrelas">⭐⭐⭐⭐⭐</span>
+                <span>4.8 no iFood</span>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.9rem;">
+                © 2024 Crocantes OFC - Todos os direitos reservados<br>
+                <span style="color: var(--amarelo);">Feito com ❤️ e muita crocância!</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Carrinho de compras
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            
+            // Feedback visual no botão
+            const buttons = document.querySelectorAll('.add-to-cart-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(name)) {
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '✓ Adicionado!';
+                    btn.classList.add('added');
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('added');
+                    }, 1500);
+                }
+            });
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartWhatsApp = document.getElementById('cartWhatsApp');
+            const totalValue = document.getElementById('totalValue');
+            
+            // Atualizar contador
+            if (cart.length > 0) {
+                cartCount.style.display = 'flex';
+                cartCount.textContent = cart.length;
+                document.getElementById('cartText').textContent = `Carrinho (${cart.length})`;
+            } else {
+                cartCount.style.display = 'none';
+                document.getElementById('cartText').textContent = 'Carrinho';
+            }
+            
+            // Atualizar itens
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">Carrinho vazio. Adicione itens do cardápio!</div>';
+                cartTotal.style.display = 'none';
+                cartWhatsApp.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${index})">×</button>
+                    </div>
+                `).join('');
+                
+                // Calcular total
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                totalValue.textContent = total.toFixed(2).replace('.', ',');
+                cartTotal.style.display = 'block';
+                cartWhatsApp.style.display = 'flex';
+            }
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+        }
+
+        function sendCartToWhatsApp() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            let message = '🍗 *Pedido Crocantes OFC*%0A%0A';
+            message += '*Itens:*%0A';
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - R$ ${item.price.toFixed(2).replace('.', ',')}%0A`;
+            });
+            
+            message += `%0A*Total: R$ ${total.toFixed(2).replace('.', ',')}*%0A%0A`;
+            message += '*Nome:* %0A';
+            message += '*Endereço:* %0A';
+            message += '*Forma de pagamento:* %0A';
+            message += '*Observações:*';
+            
+            const url = `https://wa.me/5522998432257?text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        // Loading
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Smooth scroll e active nav
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer para animações
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Mudar active no scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Fechar modal ao clicar fora
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCart();
+            }
+        });
+    </script>
+</body>
+</html>
